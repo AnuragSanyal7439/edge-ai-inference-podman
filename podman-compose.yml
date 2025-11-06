@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  edge-ai-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+    restart: unless-stopped
+    networks:
+      - edge-ai-network
+
+networks:
+  edge-ai-network:
+    driver: bridge
